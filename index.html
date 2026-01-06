@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum AR Showroom | Experiencia 360°</title>
+    <meta name="description" content="Explora vehículos eléctricos en 360° con Realidad Aumentada en Quantum Showroom">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Photo Sphere Viewer CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5/index.min.css"/>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <path d="M20 0L40 20L20 40L0 20L20 0Z" fill="url(#quantum-gradient)"/>
+                    <circle cx="20" cy="20" r="8" fill="white" opacity="0.9"/>
+                    <defs>
+                        <linearGradient id="quantum-gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#00ff88"/>
+                            <stop offset="100%" stop-color="#00D9FF"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">Quantum</span>
+                <span class="logo-subtitle">AR Showroom</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#tour360">📸 Tour 360°</a></li>
+                <li><a href="#experiencias">Experiencias AR</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="btn-primary" onclick="document.getElementById('tour360').scrollIntoView({behavior: 'smooth'})">
+                Ver 360°
+            </button>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="grid-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Showroom con Tecnología AR
+            </div>
+            <h1 class="hero-title">
+                Bienvenido a
+                <span class="gradient-text">Quantum Showroom</span>
+            </h1>
+            <p class="hero-subtitle">
+                Vive una experiencia única con Realidad Aumentada.<br>
+                Explora vehículos eléctricos en 360°, visualiza componentes en 3D<br>
+                y personaliza tu próximo Quantum con tecnología de vanguardia.
+            </p>
+            <div class="hero-cta">
+                <button class="btn-large btn-gradient" onclick="document.getElementById('tour360').scrollIntoView({behavior: 'smooth'})">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                        <ellipse cx="12" cy="12" rx="4" ry="10"/>
+                    </svg>
+                    Ver Fotos 360°
+                </button>
+                <button class="btn-large btn-outline" onclick="document.getElementById('experiencias').scrollIntoView({behavior: 'smooth'})">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                    </svg>
+                    Experiencias AR
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Eléctricos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">360°</div>
+                    <div class="stat-label">Visualización</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">AR</div>
+                    <div class="stat-label">Realidad Aumentada</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOUR 360° -->
+    <section class="tour-360" id="tour360">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">📸 Tour Virtual 360°</h2>
+                <p class="section-subtitle">Arrastra para explorar • Click en los botones para cambiar vista</p>
+            </div>
+            
+            <div class="tour-selector">
+                <button class="tour-btn active" onclick="cambiarVista('interior1')">
+                    🚗 Interior Frontal
+                </button>
+                <button class="tour-btn" onclick="cambiarVista('interior2')">
+                    🪟 Interior Trasero
+                </button>
+                <button class="tour-btn" onclick="cambiarVista('interior3')">
+                    👁️ Panorámica
+                </button>
+                <button class="tour-btn" onclick="cambiarVista('showroom')">
+                    🏢 Showroom
+                </button>
+                <button class="tour-btn" onclick="cambiarVista('motor')">
+                    ⚡ Motor
+                </button>
+            </div>
+
+            <div id="viewer360" class="viewer-360-container"></div>
+
+            <div class="tour-instructions">
+                <div class="instruction-item">
+                    <span class="instruction-icon">🖱️</span>
+                    <p><strong>Escritorio:</strong> Click y arrastra para girar • Rueda para zoom</p>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-icon">📱</span>
+                    <p><strong>Móvil:</strong> Arrastra con el dedo • Pellizca para zoom</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCIAS AR -->
+    <section class="experiences" id="experiencias">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Módulos de Experiencia AR</h2>
+                <p class="section-subtitle">Explora cada característica con nuestras gafas AR y tu smartphone</p>
+            </div>
+            <div class="experience-grid">
+                <!-- Módulo 1 -->
+                <div class="experience-card featured">
+                    <div class="featured-badge">En Vivo</div>
+                    <div class="experience-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="4" y="8" width="40" height="32" rx="2" stroke="url(#icon1)" stroke-width="2"/>
+                            <path d="M4 16h40M16 8v8M32 8v8" stroke="url(#icon1)" stroke-width="2"/>
+                            <circle cx="24" cy="26" r="6" stroke="url(#icon1)" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="experience-title">Tienda Virtual AR 3D</h3>
+                    <p class="experience-description">
+                        Recorre nuestro showroom en realidad aumentada. Visualiza cada espacio, productos y vehículos como si estuvieras aquí físicamente.
+                    </p>
+                    <ul class="experience-features">
+                        <li>Recorrido completo del showroom</li>
+                        <li>Navegación interactiva 3D</li>
+                        <li>Información en tiempo real</li>
+                        <li>Asistente virtual guiado</li>
+                    </ul>
+                    <button class="btn-card btn-card-primary" onclick="mostrarModal('Tienda Virtual AR 3D')">Activar Módulo</button>
+                </div>
+
+                <!-- Módulo 2 -->
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="8" y="16" width="32" height="20" rx="2" stroke="url(#icon2)" stroke-width="2"/>
+                            <circle cx="24" cy="26" r="6" stroke="url(#icon2)" stroke-width="2"/>
+                            <path d="M24 20v12M18 26h12" stroke="url(#icon2)" stroke-width="2"/>
+                            <circle cx="14" cy="36" r="4" stroke="url(#icon2)" stroke-width="2"/>
+                            <circle cx="34" cy="36" r="4" stroke="url(#icon2)" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="experience-title">Explora Motor y Componentes</h3>
+                    <p class="experience-description">
+                        Vista de rayos X del motor eléctrico, batería y todos los componentes. Comprende la tecnología detrás de tu vehículo.
+                    </p>
+                    <ul class="experience-features">
+                        <li>Vista explosiva 3D</li>
+                        <li>Motor eléctrico detallado</li>
+                        <li>Sistema de batería</li>
+                        <li>Animaciones técnicas</li>
+                    </ul>
+                    <button class="btn-card" onclick="mostrarModal('Motor y Componentes AR')">Activar Módulo</button>
+                </div>
+
+                <!-- Módulo 3 -->
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="18" stroke="url(#icon3)" stroke-width="2"/>
+                            <path d="M24 6v36M6 24h36" stroke="url(#icon3)" stroke-width="2"/>
+                            <circle cx="24" cy="24" r="4" fill="url(#icon3)"/>
+                        </svg>
+                    </div>
+                    <h3 class="experience-title">Interior 360° Interactivo</h3>
+                    <p class="experience-description">
+                        Explora el interior del vehículo en 360 grados. Visualiza cada detalle, controles y acabados desde todos los ángulos.
+                    </p>
+                    <ul class="experience-features">
+                        <li>Vista panorámica 360°</li>
+                        <li>Exploración libre</li>
+                        <li>Detalles de materiales</li>
+                        <li>Zoom interactivo</li>
+                    </ul>
+                    <button class="btn-card" onclick="mostrarModal('Interior 360° Interactivo')">Activar Módulo</button>
+                </div>
+
+                <!-- Módulo 4 -->
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <path d="M24 4L8 12v12c0 10 6 18 16 20 10-2 16-10 16-20V12L24 4z" stroke="url(#icon4)" stroke-width="2"/>
+                            <circle cx="24" cy="20" r="4" fill="url(#icon4)"/>
+                            <path d="M24 24v8" stroke="url(#icon4)" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="experience-title">Personalización en Tiempo Real</h3>
+                    <p class="experience-description">
+                        Cambia colores, rines y accesorios al instante. Ve tu configuración personalizada en AR sobre el vehículo físico.
+                    </p>
+                    <ul class="experience-features">
+                        <li>+50 colores disponibles</li>
+                        <li>Cambio de rines</li>
+                        <li>Accesorios adicionales</li>
+                        <li>Preview instantáneo AR</li>
+                    </ul>
+                    <button class="btn-card" onclick="mostrarModal('Personalización en Tiempo Real')">Activar Módulo</button>
+                </div>
+
+                <!-- Módulo 5 -->
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="6" y="12" width="36" height="24" rx="2" stroke="url(#icon1)" stroke-width="2"/>
+                            <circle cx="24" cy="24" r="6" stroke="url(#icon1)" stroke-width="2"/>
+                            <path d="M24 18v12M18 24h12" stroke="url(#icon1)" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="experience-title">Visualización 3D Escala 1:1</h3>
+                    <p class="experience-description">
+                        Proyecta el vehículo en tamaño real en cualquier espacio. Camina alrededor y observa cada detalle como si estuviera presente.
+                    </p>
+                    <ul class="experience-features">
+                        <li>Escala real 1:1</li>
+                        <li>Rotación 360° libre</li>
+                        <li>Anclaje espacial preciso</li>
+                        <li>Medidas exactas</li>
+                    </ul>
+                    <button class="btn-card" onclick="mostrarModal('Visualización 3D Escala 1:1')">Activar Módulo</button>
+                </div>
+
+                <!-- Módulo 6 -->
+                <div class="experience-card">
+                    <div class="experience-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="18" r="8" stroke="url(#icon2)" stroke-width="2"/>
+                            <path d="M12 38c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="url(#icon2)" stroke-width="2"/>
+                            <circle cx="36" cy="12" r="6" fill="url(#icon2)"/>
+                        </svg>
+                    </div>
+                    <h3 class="experience-title">Asistente Virtual con IA</h3>
+                    <p class="experience-description">
+                        Recibe una guía personalizada con nuestro asistente de IA. Responde preguntas y adapta la presentación a tus intereses.
+                    </p>
+                    <ul class="experience-features">
+                        <li>Asistente inteligente 24/7</li>
+                        <li>Respuestas en tiempo real</li>
+                        <li>Tours personalizados</li>
+                        <li>Comparativas automáticas</li>
+                    </ul>
+                    <button class="btn-card" onclick="mostrarModal('Asistente Virtual con IA')">Activar Módulo</button>
+                </div>
+            </div>
+        </div>
+
+        <svg width="0" height="0">
+            <defs>
+                <linearGradient id="icon1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00ff88"/>
+                    <stop offset="100%" stop-color="#00D9FF"/>
+                </linearGradient>
+                <linearGradient id="icon2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00D9FF"/>
+                    <stop offset="100%" stop-color="#7B2FFF"/>
+                </linearGradient>
+                <linearGradient id="icon3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FF6B6B"/>
+                    <stop offset="100%" stop-color="#FF8E53"/>
+                </linearGradient>
+                <linearGradient id="icon4" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4ECDC4"/>
+                    <stop offset="100%" stop-color="#44A08D"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </section>
+
+    <!-- CARACTERÍSTICAS -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Tecnología de Vanguardia</h2>
+                <p class="section-subtitle">Características técnicas que hacen posible la experiencia</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-number">01</div>
+                    <h3>Tracking Preciso</h3>
+                    <p>Sistema de seguimiento SLAM con precisión submilimétrica para anclar objetos 3D</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">02</div>
+                    <h3>Rendering en Tiempo Real</h3>
+                    <p>Motor gráfico optimizado para renderizar modelos a 60 FPS constantes</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">03</div>
+                    <h3>Oclusión Realista</h3>
+                    <p>Detección de profundidad para interacción natural con el entorno</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">04</div>
+                    <h3>Iluminación Adaptativa</h3>
+                    <p>Análisis ambiental que ajusta luces y sombras según las condiciones</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">05</div>
+                    <h3>Multi-dispositivo</h3>
+                    <p>Compatible con tablets iOS y Android, además de gafas AR</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">06</div>
+                    <h3>Cloud Sync</h3>
+                    <p>Sincronización en la nube para guardar configuraciones</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTRUCCIONES -->
+    <section class="instructions">
+        <div class="container">
+            <h2 class="section-title">Cómo Usar la Experiencia AR</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Visita Nuestro Showroom</h3>
+                    <p>Ven a nuestra tienda. Nuestro equipo te recibirá y te entregará las gafas AR.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Conecta Tu Smartphone</h3>
+                    <p>Accede a esta página desde tu celular y conecta con las gafas AR.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Selecciona un Módulo</h3>
+                    <p>Elige la experiencia que quieras vivir: interior 360°, motor en AR, personalización.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Explora Libremente</h3>
+                    <p>Muévete por el showroom, interactúa con los vehículos y descubre cada detalle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">¿Listo para Vivir la Experiencia?</h2>
+                <p class="cta-subtitle">Visita nuestro showroom y sumérgete en la tecnología AR</p>
+                <div class="cta-buttons">
+                    <button class="btn-large btn-gradient" onclick="alert('Función de agendamiento próximamente')">
+                        Agendar Visita
+                    </button>
+                    <button class="btn-large btn-outline-white" onclick="document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})">
+                        Ver Ubicación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <path d="M20 0L40 20L20 40L0 20L20 0Z" fill="url(#footer-gradient)"/>
+                            <circle cx="20" cy="20" r="8" fill="white" opacity="0.9"/>
+                            <defs>
+                                <linearGradient id="footer-gradient" x1="0" y1="0" x2="40" y2="40">
+                                    <stop offset="0%" stop-color="#00ff88"/>
+                                    <stop offset="100%" stop-color="#00D9FF"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span>Quantum Showroom</span>
+                    </div>
+                    <p class="footer-description">
+                        Showroom de vehículos eléctricos con tecnología de Realidad Aumentada. Vive el futuro de la movilidad.
+                    </p>
+                    <div class="contact-info">
+                        <p><strong>📍 Dirección:</strong> [Tu dirección completa]</p>
+                        <p><strong>📞 Teléfono:</strong> [Tu teléfono]</p>
+                        <p><strong>✉️ Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fe97909891be8f8b9f908a8b93d09d9193">[email&#160;protected]</a></p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Horarios</h4>
+                    <ul class="footer-links">
+                        <li>Lunes - Viernes: 9:00 - 19:00</li>
+                        <li>Sábados: 9:00 - 14:00</li>
+                        <li>Domingos: Cerrado</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Experiencias</h4>
+                    <ul class="footer-links">
+                        <li><a href="#tour360">Tour Virtual 360°</a></li>
+                        <li><a href="#experiencias">Módulos AR</a></li>
+                        <li><a href="#">Vehículos</a></li>
+                        <li><a href="#">Personalización</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Síguenos</h4>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="TikTok">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Quantum. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="#">Términos de Servicio</a>
+                    <a href="#">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal AR -->
+    <div class="ar-modal" id="arModal">
+        <div class="ar-modal-content">
+            <button class="ar-modal-close" onclick="cerrarModal()">&times;</button>
+            <h2>Preparando Experiencia AR</h2>
+            <div class="ar-modal-body">
+                <div class="loading-spinner"></div>
+                <p id="modalMessage">Conectando con gafas AR...</p>
+                <div class="ar-instructions">
+                    <p>1. Asegúrate de estar en el showroom</p>
+                    <p>2. Las gafas AR deben estar activas</p>
+                    <p>3. Mantén tu celular cerca</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160/build/three.module.js",
+          "@photo-sphere-viewer/core": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5/index.module.js"
+        }
+      }
+    </script>
+    
+    <script type="module">
+      import { Viewer } from '@photo-sphere-viewer/core';
+
+      // Configuración de imágenes 360°
+      const imagenes = {
+        interior1: '4177c3d7-6698-494a-9e93-be6a5b99a308.jpg',
+        interior2: 'bb02a82e-ebd7-4a86-8042-8d4a50ceaa3a.jpg',
+        interior3: '8cf3eaa9-f2f1-4dc1-b7c0-938f2f9e2a18.jpg',
+        showroom: '28b7068e-100b-4abb-ba51-42ce66790050.jpg',
+        motor: '7f6b85df-076c-4f0d-a2b2-1f938e3d8021.jpg'
+      };
+
+      const nombres = {
+        interior1: 'Interior Frontal 360°',
+        interior2: 'Interior Trasero 360°',
+        interior3: 'Vista Panorámica Completa',
+        showroom: 'Showroom Quantum',
+        motor: 'Motor Eléctrico'
+      };
+
+      // Inicializar visor
+      let viewer;
+      
+      try {
+        viewer = new Viewer({
+          container: 'viewer360',
+          panorama: imagenes.interior1,
+          caption: nombres.interior1 + ' - Arrastra para explorar',
+          navbar: ['zoom', 'move', 'fullscreen'],
+          defaultZoomLvl: 50,
+          minFov: 30,
+          maxFov: 90,
+          mousewheel: true,
+          mousemove: true,
+          touchmoveTwoFingers: false,
+          fisheye: false
+        });
+
+        console.log('✅ Visor 360° cargado correctamente');
+        
+      } catch (error) {
+        console.error('❌ Error al cargar visor:', error);
+        document.getElementById('viewer360').innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:center;height:100%;color:white;text-align:center;padding:2rem;">
+            <div>
+              <h3>Error al cargar el visor 360°</h3>
+              <p>Verifica que las fotos .jpg estén en la carpeta correcta</p>
+              <p style="font-size:0.9rem;margin-top:1rem;opacity:0.7;">Las fotos deben estar en la raíz del sitio, al mismo nivel que index.html</p>
+            </div>
+          </div>`;
+      }
+
+      // Función para cambiar vista
+      window.cambiarVista = function(vista) {
+        if (!viewer) return;
+        
+        const botones = document.querySelectorAll('.tour-btn');
+        botones.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        viewer.setPanorama(imagenes[vista], {
+          caption: nombres[vista] + ' - Arrastra para explorar',
+          showLoader: true
+        });
+        
+        console.log('✅ Vista cambiada a:', nombres[vista]);
+      };
+    </script>
+
+    <script>
+      // Menu mobile
+      const menuToggle = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navMenu');
+      
+      menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+      });
+      
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+            navMenu.classList.remove('active');
+            menuToggle.classList.remove('active');
+          }
+        });
+      });
+
+      // Header scroll effect
+      window.addEventListener('scroll', () => {
+        const header = document.querySelector('.header');
+        if (window.pageYOffset > 100) {
+          header.style.background = 'rgba(10, 14, 39, 0.95)';
+          header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.3)';
+        } else {
+          header.style.background = 'rgba(10, 14, 39, 0.9)';
+          header.style.boxShadow = 'none';
+        }
+      });
+
+      // Modal functions
+      window.mostrarModal = function(nombre) {
+        const modal = document.getElementById('arModal');
+        const mensaje = document.getElementById('modalMessage');
+        modal.classList.add('active');
+        mensaje.textContent = `Iniciando ${nombre}...`;
+        
+        setTimeout(() => {
+          mensaje.textContent = '¡Experiencia AR lista!';
+          setTimeout(() => {
+            cerrarModal();
+          }, 1500);
+        }, 2000);
+      };
+
+      window.cerrarModal = function() {
+        document.getElementById('arModal').classList.remove('active');
+      };
+
+      // Close modal on outside click
+      document.getElementById('arModal
